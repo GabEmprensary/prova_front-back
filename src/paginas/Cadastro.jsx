@@ -20,8 +20,6 @@ export default function Cadastro({navegar}){
             alert('deu boa!')
             navegar('login')
         }
-        
-        
     }
 
     return (
@@ -42,6 +40,8 @@ export default function Cadastro({navegar}){
             onChange={(e) => setSenha(e.target.value)}
             />
             <button onClick={cadastrar}>cadastrar</button>
+            <br />
+            <button onClick={() => navegar('login')}>Já tenho conta</button>
         </div>
     )
 }

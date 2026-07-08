@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-export default function Login({navegar}){
+export default function Login({navegar, onLogin}){
     const [email, setEmail] = useState('')
     const [senha, setSenha] = useState('')
 
@@ -16,10 +16,9 @@ export default function Login({navegar}){
         if (!resultado.ok) {
             alert(data.error)
         } else {
-            navegar('usuarios')
+            onLogin(data.usuario)
+            navegar('produtos')
         }
-        
-        
     }
 
     return (
@@ -35,6 +34,8 @@ export default function Login({navegar}){
             onChange={(e) => setSenha(e.target.value)}
             />
             <button onClick={entrar}>entrar</button>
+            <br />
+            <button onClick={() => navegar('cadastro')}>Não tenho conta</button>
         </div>
     )
 }

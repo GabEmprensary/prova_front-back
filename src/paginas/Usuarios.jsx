@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-export default function Usuarios(){
+export default function Usuarios({navegar, usuarioLogado}){
     const [cont, setCont] = useState(0)
     const [usuarios, setUsuarios] = useState([])
     const [modal, setModal] = useState(false)
@@ -54,9 +54,19 @@ export default function Usuarios(){
         buscarUsuarios()
     }
 
+    if (!usuarioLogado || usuarioLogado.perfil !== 'adm') {
+        return (
+            <div>
+                <p>Acesso negado. Apenas administradores podem ver esta tela.</p>
+                <button onClick={() => navegar('produtos')}>Voltar</button>
+            </div>
+        )
+    }
+
     return (
         <div>
             <h1>Usuarios</h1>
+            <button onClick={() => navegar('produtos')}>Voltar para Produtos</button>
             {cont}
             <button onClick={() => aumenta()}>aumenta</button>
 
